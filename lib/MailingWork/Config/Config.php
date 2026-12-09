@@ -26,7 +26,7 @@ class Config {
           $request->getMethod(),
           $request->getUri(),
           $request->getHeaders(),
-          \GuzzleHttp\Psr7\stream_for($request->getBody() . '&' . http_build_query($this->getAuthentication())),
+          \GuzzleHttp\Psr7\Utils::streamFor($request->getBody() . '&' . http_build_query($this->getAuthentication())),
           $request->getProtocolVersion()
       );
       return $newRequest;
@@ -45,10 +45,10 @@ class Config {
         throw new ApiException($json->message, $json->error);
       }
       if (isset($json->error) && $json->error !== 0) {
-        return $response->withBody(\GuzzleHttp\Psr7\stream_for($body));
+        return $response->withBody(\GuzzleHttp\Psr7\Utils::streamFor($body));
       }
       $json = json_encode($json->result);
-      return $response->withBody(\GuzzleHttp\Psr7\stream_for($json));
+      return $response->withBody(\GuzzleHttp\Psr7\Utils::streamFor($json));
     }),'add_error_handling');
   }
 
